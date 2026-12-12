@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA WEAR — Zamonaviy, hashamatli va kundalik kiyim-kechaklar onlayn do'koni. Erkaklar, ayollar va bolalar uchun eng so'nggi kolleksiyalar.">
+    <meta name="keywords" content="kiyimlar, moda, online dokon, aura wear, erkaklar kiyimi, ayollar kiyimi, poyabzallar, aksessuarlar">
+    <meta name="author" content="Saidahmad Isroilov">
+    <title>AURA WEAR | Zamonaviy Kiyim-Kechak va Moda Platformasi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+
+    <!-- ==================== PRELOADER ==================== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="brand-loader">
+                <span class="loader-logo">AURA</span>
+                <span class="loader-sub">WEAR</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span><i class="fa-solid fa-truck-fast"></i> 500 000 so'mdan yuqori xaridlarga O'zbekiston bo'ylab BEPUL yetkazib berish!</span>
+            </div>
+            <div class="top-bar-center">
+                <div class="promo-ticker">
+                    <span>Yangi mavsum kolleksiyasi uchun <strong>AURA2026</strong> promokodi bilan 20% chegirma!</span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <a href="tel:+998901234567"><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</a>
+                <span class="divider">|</span>
+                <a href="catalog.html?filter=sale">Aksiyalar</a>
+                <span class="divider">|</span>
+                <div class="currency-badge">UZS (So'm)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN HEADER / NAVIGATION ==================== -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-inner">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">AURA</span>
+                    <span class="logo-accent">WEAR</span>
+                </div>
+            </a>
+
+            <!-- Main Navigation Links -->
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Bosh sahifa</a>
+                    </li>
+                    <li class="nav-item has-mega">
+                        <a href="catalog.html" class="nav-link">
+                            Katalog <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <!-- Mega Menu -->
+                        <div class="mega-menu">
+                            <div class="mega-menu-grid">
+                                <div class="mega-col">
+                                    <h4>Erkaklar uchun</h4>
+                                    <ul>
+                                        <li><a href="catalog.html?category=erkaklar&type=ustki">Kurtkalar va Paltolar</a></li>
+                                        <li><a href="catalog.html?category=erkaklar&type=xudi">Xudi va Sviterlar</a></li>
+                                        <li><a href="catalog.html?category=erkaklar&type=koylak">Klassik Ko'ylaklar</a></li>
+                                        <li><a href="catalog.html?category=erkaklar&type=shim">Jinsi va Klassik Shimlar</a></li>
+                                        <li><a href="catalog.html?category=erkaklar&type=futbolka">Futbolkalar va Polo</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-col">
+                                    <h4>Ayollar uchun</h4>
+                                    <ul>
+                                        <li><a href="catalog.html?category=ayollar&type=libos">Kechki va Kundalik Liboslar</a></li>
+                                        <li><a href="catalog.html?category=ayollar&type=palto">Trench va Paltolar</a></li>
+                                        <li><a href="catalog.html?category=ayollar&type=kostyum">Klassik Kostyumlar</a></li>
+                                        <li><a href="catalog.html?category=ayollar&type=bluzka">Bluzka va Topiklar</a></li>
+                                        <li><a href="catalog.html?category=ayollar&type=yubka">Yubka va Shimlar</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-col">
+                                    <h4>Poyabzal va Aksessuarlar</h4>
+                                    <ul>
+                                        <li><a href="catalog.html?category=poyabzal">Krossovka va Kedalar</a></li>
+                                        <li><a href="catalog.html?category=poyabzal">Klassik Tufli va Etiklar</a></li>
+                                        <li><a href="catalog.html?category=aksessuarlar">Charm Sumka va Ryukzaklar</a></li>
+                                        <li><a href="catalog.html?category=aksessuarlar">Soatlar va Ko'zoynaklar</a></li>
+                                        <li><a href="catalog.html?category=aksessuarlar">Kamar va Bosh kiyimlar</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-featured">
+                                    <div class="mega-banner">
+                                        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80" alt="Yangi kolleksiya">
+                                        <div class="mega-banner-content">
+                                            <span class="badge-new">YANGI MAVSUM</span>
+                                            <h5>Kuz-Qish 2026</h5>
+                                            <p>Premium matolar va zamonaviy uslub</p>
+                                            <a href="catalog.html" class="btn btn-sm btn-white">Ko'rish <i class="fa-solid fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="catalog.html?category=erkaklar" class="nav-link">Erkaklar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="catalog.html?category=ayollar" class="nav-link">Ayollar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="catalog.html?category=poyabzal" class="nav-link">Poyabzallar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="catalog.html?filter=sale" class="nav-link nav-sale">
+                            Chegirmalar <span class="pulse-dot"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Search Trigger -->
+                <button class="action-btn" id="searchToggleBtn" title="Qidiruv" aria-label="Qidiruv">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Dark / Light Mode Toggle -->
+                <button class="action-btn theme-toggle-btn" id="themeToggleBtn" title="Tungi / Kunduzgi rejim" aria-label="Mavzuni o'zgartirish">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <!-- Wishlist Drawer Trigger -->
+                <button class="action-btn" id="wishlistBtn" title="Sevimlilar" aria-label="Sevimlilar">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="action-badge" id="wishlistCount">0</span>
+                </button>
+
+                <!-- Cart Drawer / Page Trigger -->
+                <button class="action-btn" id="cartDrawerBtn" title="Savatcha" aria-label="Savatcha">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="action-badge" id="cartCount">0</span>
+                </button>
+
+                <!-- User / Admin Profile Link -->
+                <div class="user-menu-wrapper" id="userMenuWrapper">
+                    <a href="login.html" class="user-profile-btn" id="headerUserBtn">
+                        <i class="fa-regular fa-user"></i>
+                        <span id="headerUserName">Kirish</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="container">
+                <form class="search-form" id="globalSearchForm">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Mahsulot nomi, brend yoki kategoriyani yozing (masalan: Kurtka, Krossovka, Libos)..." autocomplete="off">
+                    <button type="submit" class="btn btn-primary">Qidirish</button>
+                    <button type="button" class="close-search-btn" id="closeSearchBtn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </form>
+                <div class="search-suggestions">
+                    <span>Ommabop qidiruvlar:</span>
+                    <a href="catalog.html?search=Kurtka">Charm kurtka</a>
+                    <a href="catalog.html?search=Xudi">Oversize xudi</a>
+                    <a href="catalog.html?search=Krossovka">Oq krossovka</a>
+                    <a href="catalog.html?search=Palto">Klassik palto</a>
+                    <a href="catalog.html?search=Kostyum">Ikki qismli kostyum</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE SIDEBAR NAVIGATION ==================== -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-main">AURA</span><span class="logo-accent">WEAR</span>
+            </a>
+            <button class="close-drawer-btn" id="closeMobileDrawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="mobile-drawer-body">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i> Bosh sahifa</a></li>
+                <li><a href="catalog.html"><i class="fa-solid fa-grid-2"></i> Barcha mahsulotlar</a></li>
+                <li><a href="catalog.html?category=erkaklar"><i class="fa-solid fa-user-tie"></i> Erkaklar kiyimi</a></li>
+                <li><a href="catalog.html?category=ayollar"><i class="fa-solid fa-person-dress"></i> Ayollar kiyimi</a></li>
+                <li><a href="catalog.html?category=poyabzal"><i class="fa-solid fa-shoe-prints"></i> Poyabzallar</a></li>
+                <li><a href="catalog.html?category=aksessuarlar"><i class="fa-solid fa-gem"></i> Aksessuarlar</a></li>
+                <li><a href="catalog.html?filter=sale" class="text-danger"><i class="fa-solid fa-fire"></i> Chegirmalar (-50% gacha)</a></li>
+                <li><a href="cart.html"><i class="fa-solid fa-bag-shopping"></i> Savatcha</a></li>
+                <li><a href="login.html" id="mobileAuthLink"><i class="fa-solid fa-right-to-bracket"></i> Tizimga kirish / Admin</a></li>
+            </ul>
+        </div>
+        <div class="mobile-drawer-footer">
+            <p>© 2026 AURA WEAR. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+    <div class="backdrop" id="globalBackdrop"></div>
+
+    <!-- ==================== HERO SLIDER SECTION ==================== -->
+    <section class="hero-section">
+        <div class="hero-slider" id="heroSlider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <div class="hero-bg">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=85" alt="AURA WEAR Yangi Kolleksiya">
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> YANGI KOLLEKSIYA 2026</span>
+                        <h1 class="hero-title">O'z uslubingizni <span>san'at darajasiga</span> olib chiqing</h1>
+                        <p class="hero-desc">
+                            Tabiiy italyan matolari, zamonaviy bichim va mukammal qulaylik. Har bir kiyim sizning shaxsiyatingizni yorqin namoyon etish uchun yaratilgan.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="catalog.html" class="btn btn-primary btn-lg">
+                                Kolleksiyani ko'rish <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="catalog.html?filter=new" class="btn btn-glass btn-lg">
+                                Yangi kelganlar
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="h-stat">
+                                <strong>15K+</strong>
+                                <span>Mamnun mijozlar</span>
+                            </div>
+                            <div class="h-stat-divider"></div>
+                            <div class="h-stat">
+                                <strong>100%</strong>
+                                <span>Original sifat</span>
+                            </div>
+                            <div class="h-stat-divider"></div>
+                            <div class="h-stat">
+                                <strong>24 soat</strong>
+                                <span>Tezkor yetkazish</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <div class="hero-bg">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=85" alt="Erkaklar va Ayollar Modasi">
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <span class="hero-badge badge-gold"><i class="fa-solid fa-crown"></i> PREMIUM STREET & CLASSIC</span>
+                        <h1 class="hero-title">Minimalizm va <span>hashamatning</span> uyg'unligi</h1>
+                        <p class="hero-desc">
+                            Kundalik ko'cha uslubidan tortib muhim uchrashuvlar uchun klassik liboslargacha. O'zingizga mos obrazni bir necha daqiqada yarating.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="catalog.html?category=erkaklar" class="btn btn-primary btn-lg">
+                                Erkaklar bo'limi <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="catalog.html?category=ayollar" class="btn btn-glass btn-lg">
+                                Ayollar bo'limi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <div class="hero-bg">
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1920&q=85" alt="Katta Chegirmalar">
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <span class="hero-badge badge-sale"><i class="fa-solid fa-bolt"></i> MAVSUMIY CHEGIRMALAR</span>
+                        <h1 class="hero-title">Tanlangan modellarga <span>40% gacha</span> chegirma</h1>
+                        <p class="hero-desc">
+                            Sevimli kurtkalar, poyabzallar va aksessuarlarni eng qulay narxlarda xarid qilishga ulguring. Mahsulotlar soni cheklangan!
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="catalog.html?filter=sale" class="btn btn-accent btn-lg">
+                                Chegirmalarni ko'rish <i class="fa-solid fa-fire"></i>
+                            </a>
+                            <a href="catalog.html" class="btn btn-glass btn-lg">
+                                To'liq katalog
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <button class="slider-arrow prev-slide" id="prevSlideBtn" aria-label="Oldingi slayd">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="slider-arrow next-slide" id="nextSlideBtn" aria-label="Keyingi slayd">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="slider-dots" id="sliderDots">
+                <button class="dot active" data-slide="0"></button>
+                <button class="dot" data-slide="1"></button>
+                <button class="dot" data-slide="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST & FEATURES BAR ==================== -->
+    <section class="features-strip">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Tezkor Yetkazib Berish</h4>
+                        <p>Toshkent bo'ylab 3 soatda, viloyatlarga 24-48 soatda</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div class="feature-info">
+                        <h4>14 Kun Ichida Qaytarish</h4>
+                        <p>O'lcham to'g'ri kelmasa, oson almashtirish kafolati</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="feature-info">
+                        <h4>100% Kafolatlangan Sifat</h4>
+                        <p>Har bir tikuv va mato sifat nazoratidan o'tkaziladi</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Qulay To'lov Turlari</h4>
+                        <p>Uzcard, Humo, Payme, Click yoki qo'lga olganda naqd</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SHOP BY CATEGORIES ==================== -->
+    <section class="section categories-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">YO'NALISHLAR</span>
+                    <h2 class="section-title">Kategoriyalar bo'yicha xarid qiling</h2>
+                </div>
+                <a href="catalog.html" class="btn btn-outline">
+                    Barcha bo'limlar <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="categories-bento">
+                <!-- Category 1: Men -->
+                <a href="catalog.html?category=erkaklar" class="cat-card cat-large">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80" alt="Erkaklar kolleksiyasi">
+                    <div class="cat-overlay">
+                        <span class="cat-count">120+ mahsulot</span>
+                        <h3>Erkaklar Kolleksiyasi</h3>
+                        <p>Klassik kostyumlar, kurtkalar va kundalik kiyimlar</p>
+                        <span class="cat-link">Xarid qilish <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+
+                <!-- Category 2: Women -->
+                <a href="catalog.html?category=ayollar" class="cat-card cat-large">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Ayollar kolleksiyasi">
+                    <div class="cat-overlay">
+                        <span class="cat-count">150+ mahsulot</span>
+                        <h3>Ayollar Kolleksiyasi</h3>
+                        <p>Nafis liboslar, paltolar va zamonaviy obrazlar</p>
+                        <span class="cat-link">Xarid qilish <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+
+                <!-- Category 3: Footwear -->
+                <a href="catalog.html?category=poyabzal" class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Poyabzallar">
+                    <div class="cat-overlay">
+                        <span class="cat-count">65+ model</span>
+                        <h3>Poyabzallar</h3>
+                        <span class="cat-link">Ko'rish <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <!-- Category 4: Outerwear -->
+                <a href="catalog.html?type=ustki" class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Ustki kiyimlar">
+                    <div class="cat-overlay">
+                        <span class="cat-count">45+ model</span>
+                        <h3>Ustki Kiyimlar</h3>
+                        <span class="cat-link">Ko'rish <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <!-- Category 5: Accessories -->
+                <a href="catalog.html?category=aksessuarlar" class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Aksessuarlar">
+                    <div class="cat-overlay">
+                        <span class="cat-count">80+ model</span>
+                        <h3>Aksessuarlar</h3>
+                        <span class="cat-link">Ko'rish <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRENDING PRODUCTS SECTION ==================== -->
+    <section class="section products-section">
+        <div class="container">
+            <div class="section-header flex-wrap">
+                <div>
+                    <span class="section-subtitle">ENG OMMABOP</span>
+                    <h2 class="section-title">Haftaning Xit Mahsulotlari</h2>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="product-tabs" id="homeProductTabs">
+                    <button class="tab-btn active" data-tab="all">Barchasi</button>
+                    <button class="tab-btn" data-tab="erkaklar">Erkaklar</button>
+                    <button class="tab-btn" data-tab="ayollar">Ayollar</button>
+                    <button class="tab-btn" data-tab="poyabzal">Poyabzal</button>
+                    <button class="tab-btn" data-tab="aksessuarlar">Aksessuarlar</button>
+                </div>
+            </div>
+
+            <!-- Products Grid (Populated dynamically by main.js) -->
+            <div class="products-grid" id="trendingProductsGrid">
+                <!-- Skeleton placeholders while JS loads -->
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+            </div>
+
+            <div class="section-footer text-center">
+                <a href="catalog.html" class="btn btn-primary btn-lg">
+                    Barcha mahsulotlarni ko'rish <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FLASH SALE & COUNTDOWN BANNER ==================== -->
+    <section class="flash-sale-section">
+        <div class="container">
+            <div class="flash-sale-card">
+                <div class="flash-content">
+                    <span class="flash-tag"><i class="fa-solid fa-bolt"></i> KUN TAKLIFI</span>
+                    <h2>Premium Charm Kurtka va Krossovka To'plamiga <span>35% Chegirma</span></h2>
+                    <p>
+                        Aksiya tugashiga sanoqli soatlar qoldi. Buyurtma bering va qo'shimcha sovg'a sifatida brend aksessuarga ega bo'ling!
+                    </p>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="countdown-timer" id="flashCountdown">
+                        <div class="time-box">
+                            <span id="cdDays">02</span>
+                            <small>Kun</small>
+                        </div>
+                        <div class="time-sep">:</div>
+                        <div class="time-box">
+                            <span id="cdHours">14</span>
+                            <small>Soat</small>
+                        </div>
+                        <div class="time-sep">:</div>
+                        <div class="time-box">
+                            <span id="cdMinutes">45</span>
+                            <small>Daqiqa</small>
+                        </div>
+                        <div class="time-sep">:</div>
+                        <div class="time-box">
+                            <span id="cdSeconds">30</span>
+                            <small>Soniya</small>
+                        </div>
+                    </div>
+
+                    <div class="flash-actions">
+                        <a href="catalog.html?filter=sale" class="btn btn-accent btn-lg">
+                            Hozir xarid qilish <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+                        <div class="promo-copy-box" onclick="copyPromoCode('AURA2026')">
+                            <span>Kod: <strong>AURA2026</strong></span>
+                            <i class="fa-regular fa-copy" title="Nusxalash"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flash-visual">
+                    <div class="discount-circle">
+                        <span>-35%</span>
+                        <small>CHEGIRMA</small>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85" alt="Premium Leather Jacket">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEW ARRIVALS SECTION ==================== -->
+    <section class="section new-arrivals-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">YANGI KELGANLAR</span>
+                    <h2 class="section-title">So'nggi Moda Yangiliklari</h2>
+                </div>
+                <a href="catalog.html?filter=new" class="btn btn-outline">
+                    Hammasini ko'rish <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="products-grid" id="newArrivalsGrid">
+                <!-- Populated by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOOKBOOK / EDITORIAL SECTION ==================== -->
+    <section class="section lookbook-section">
+        <div class="container">
+            <div class="section-header text-center center-header">
+                <span class="section-subtitle">AURA LOOKBOOK 2026</span>
+                <h2 class="section-title">Stilistlarimizdan Tayyor Obrazlar</h2>
+                <p class="section-desc">Kiyimlarni o'zaro moslashtirishga qiynalyapsizmi? Bizning dizaynerlar tayyorlagan to'plamlardan ilhomlaning.</p>
+            </div>
+
+            <div class="lookbook-grid">
+                <div class="lookbook-item">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Urban Chic Look">
+                    <div class="lookbook-card-info">
+                        <span class="look-tag">SHAHAR USLUBI</span>
+                        <h3>Urban Minimalist</h3>
+                        <p>Oversize palto, keng bichimli shim va minimalist oq keda.</p>
+                        <a href="catalog.html?category=ayollar" class="btn btn-sm btn-white">Obrazni ko'rish</a>
+                    </div>
+                </div>
+
+                <div class="lookbook-item">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Smart Business Look">
+                    <div class="lookbook-card-info">
+                        <span class="look-tag">BIZNES KLASSIKA</span>
+                        <h3>Modern Gentleman</h3>
+                        <p>To'q ko'k klassik kostyum, paxtali oq ko'ylak va italyan tuflisi.</p>
+                        <a href="catalog.html?category=erkaklar" class="btn btn-sm btn-white">Obrazni ko'rish</a>
+                    </div>
+                </div>
+
+                <div class="lookbook-item">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Streetwear Vibe">
+                    <div class="lookbook-card-info">
+                        <span class="look-tag">STREETWEAR</span>
+                        <h3>Dynamic Street</h3>
+                        <p>Qalin xudi, kargo shim va cheklangan seriyadagi krossovkalar.</p>
+                        <a href="catalog.html" class="btn btn-sm btn-white">Obrazni ko'rish</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARTNER BRANDS MARQUEE ==================== -->
+    <section class="brands-section">
+        <div class="container">
+            <p class="brands-title">BIZ BILAN HAMKORLIK QILUVCHI DUNYO BRENDLARI VA FABRIKALARI</p>
+            <div class="brands-grid">
+                <div class="brand-item">MILANO STUDIO</div>
+                <div class="brand-item">NORDIC WOOL</div>
+                <div class="brand-item">AURA ATELIER</div>
+                <div class="brand-item">KINETIC STEP</div>
+                <div class="brand-item">VELVET & CO</div>
+                <div class="brand-item">URBAN CRAFT</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS SECTION ==================== -->
+    <section class="section reviews-section">
+        <div class="container">
+            <div class="section-header text-center center-header">
+                <span class="section-subtitle">MIJOZLAR FIKRI</span>
+                <h2 class="section-title">Biz Haqimizda Nima Deyishadi?</h2>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">
+                        "Buyurtma berganimdan 2 soat o'tib kuryer uyimgacha olib keldi. Kurtkaning matosi juda sifatli, choklari tekis. O'lcham jadvali ham 100% aniq ekan!"
+                    </p>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">AK</div>
+                        <div>
+                            <h5>Azizbek Karimov</h5>
+                            <span>Toshkent sh. • Tasdiqlangan xaridor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">
+                        "Ayollar bo'limidan trench palto va sumka xarid qildim. Rangi xuddi rasmdagidek nafis va hashamatli. AURA WEAR endi mening eng sevimli do'konim!"
+                    </p>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar avatar-pink">MR</div>
+                        <div>
+                            <h5>Madina Rahimova</h5>
+                            <span>Samarqand sh. • Tasdiqlangan xaridor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="review-text">
+                        "Krossovkalarning qulayligi hayratlanarli. Kun bo'yi oyoqda yursam ham charchatmaydi. Narx va sifat nisbati O'zbekistondagi eng yaxshisi."
+                    </p>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar avatar-gold">JT</div>
+                        <div>
+                            <h5>Jasurbek To'rayev</h5>
+                            <span>Buxoro sh. • Tasdiqlangan xaridor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER SUBSCRIPTION ==================== -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="newsletter-content">
+                    <span class="badge-new">YOPILGAN KLUB</span>
+                    <h2>Yangi kolleksiyalar va maxfiy chegirmalardan birinchi bo'lib xabardor bo'ling</h2>
+                    <p>Obuna bo'ling va birinchi xaridingiz uchun 100 000 so'mlik vaucherni qo'lga kiriting.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="newsletterEmail" placeholder="Email manzilingizni kiriting..." required>
+                        <button type="submit" class="btn btn-primary">Obuna bo'lish</button>
+                    </div>
+                    <small>Obuna bo'lish orqali siz Maxfiylik siyosatiga rozilik bildirasiz.</small>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="brand-logo footer-logo">
+                        <div class="logo-icon"><i class="fa-solid fa-crown"></i></div>
+                        <div class="logo-text">
+                            <span class="logo-main">AURA</span>
+                            <span class="logo-accent">WEAR</span>
+                        </div>
+                    </a>
+                    <p class="footer-about">
+                        AURA WEAR — O'zbekistondagi zamonaviy moda va sifatli kiyim-kechak ekotizimi. Biz har bir mijozga o'ziga xos uslub va ishonch ulashamiz.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Catalog -->
+                <div class="footer-col">
+                    <h4>Katalog</h4>
+                    <ul>
+                        <li><a href="catalog.html?category=erkaklar">Erkaklar kiyimi</a></li>
+                        <li><a href="catalog.html?category=ayollar">Ayollar kiyimi</a></li>
+                        <li><a href="catalog.html?category=poyabzal">Poyabzallar</a></li>
+                        <li><a href="catalog.html?category=aksessuarlar">Aksessuarlar</a></li>
+                        <li><a href="catalog.html?filter=new">Yangi kolleksiya</a></li>
+                        <li><a href="catalog.html?filter=sale">Chegirmalar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Customer Service -->
+                <div class="footer-col">
+                    <h4>Mijozlar uchun</h4>
+                    <ul>
+                        <li><a href="cart.html">Mening savatcham</a></li>
+                        <li><a href="checkout.html">Buyurtmani rasmiylashtirish</a></li>
+                        <li><a href="login.html">Shaxsiy kabinet</a></li>
+                        <li><a href="#sizeGuideModal" onclick="openSizeGuide(event)">O'lchamlar jadvali</a></li>
+                        <li><a href="#">Yetkazib berish shartlari</a></li>
+                        <li><a href="#">Qaytarish va almashtirish</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact -->
+                <div class="footer-col">
+                    <h4>Bog'lanish</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Toshkent sh., Amir Temur shoh ko'chasi, 108-uy (Aura Flagship Store)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+998 (90) 123-45-67</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>support@aurawear.uz</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Har kuni: 09:00 — 22:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>AURA WEAR</strong>. Barcha huquqlar himoyalangan. Muallif: Saidahmad Isroilov.</p>
+                <div class="payment-methods">
+                    <span class="pay-badge">UZCARD</span>
+                    <span class="pay-badge">HUMO</span>
+                    <span class="pay-badge">PAYME</span>
+                    <span class="pay-badge">CLICK</span>
+                    <span class="pay-badge">VISA / MC</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <aside class="side-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Savatcha (<span id="drawerCartCount">0</span>)</h3>
+            <button class="close-drawer-btn" id="closeCartDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Free shipping progress bar -->
+        <div class="shipping-progress-box">
+            <p id="shippingProgressText">Bepul yetkazib berish uchun yana <strong>500 000 so'm</strong> qo'shing</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="drawer-body" id="drawerCartItems">
+            <!-- Populated dynamically -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-subtotal">
+                <span>Jami summa:</span>
+                <strong id="drawerCartTotal">0 so'm</strong>
+            </div>
+            <div class="drawer-buttons">
+                <a href="cart.html" class="btn btn-outline btn-block">Savatchaga o'tish</a>
+                <a href="checkout.html" class="btn btn-primary btn-block">Rasmiylashtirish <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+    <aside class="side-drawer" id="wishlistDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-heart text-danger"></i> Sevimlilar (<span id="drawerWishCount">0</span>)</h3>
+            <button class="close-drawer-btn" id="closeWishlistDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerWishItems">
+            <!-- Populated dynamically -->
+        </div>
+        <div class="drawer-footer">
+            <a href="catalog.html" class="btn btn-primary btn-block">Katalogga qaytish</a>
+        </div>
+    </aside>
+
+    <!-- ==================== QUICK VIEW PRODUCT MODAL ==================== -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-dialog modal-lg">
+            <button class="modal-close" id="closeQuickView"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="quickViewContent">
+                <!-- Populated dynamically by main.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SIZE GUIDE MODAL ==================== -->
+    <div class="modal" id="sizeGuideModal">
+        <div class="modal-dialog">
+            <button class="modal-close" onclick="closeSizeGuide()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <h3><i class="fa-solid fa-ruler"></i> Xalqaro O'lchamlar Jadvali</h3>
+                <p class="text-muted">O'zingizga mos o'lchamni tanlash uchun quyidagi jadvaldan foydalaning (sm):</p>
+                <div class="table-responsive">
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>O'lcham</th>
+                                <th>Ko'krak (sm)</th>
+                                <th>Bel (sm)</th>
+                                <th>Bo'ksa (sm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>S</strong> (44-46)</td><td>88 - 92</td><td>74 - 78</td><td>92 - 96</td></tr>
+                            <tr><td><strong>M</strong> (48)</td><td>96 - 100</td><td>82 - 86</td><td>98 - 102</td></tr>
+                            <tr><td><strong>L</strong> (50)</td><td>104 - 108</td><td>90 - 94</td><td>104 - 108</td></tr>
+                            <tr><td><strong>XL</strong> (52)</td><td>112 - 116</td><td>98 - 102</td><td>110 - 114</td></tr>
+                            <tr><td><strong>XXL</strong> (54)</td><td>120 - 124</td><td>106 - 110</td><td>116 - 120</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== SCROLL TO TOP BUTTON ==================== -->
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Tepaga chiqish">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

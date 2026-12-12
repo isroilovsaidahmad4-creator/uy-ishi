@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA WEAR — Buyurtmani xavfsiz va tezkor rasmiylashtirish sahifasi.">
+    <title>Buyurtmani rasmiylashtirish | AURA WEAR</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-checkout">
+
+    <!-- ==================== MINIMAL SECURE CHECKOUT HEADER ==================== -->
+    <header class="checkout-header">
+        <div class="container checkout-header-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">AURA</span>
+                    <span class="logo-accent">WEAR</span>
+                </div>
+            </a>
+
+            <!-- Progress Steps -->
+            <div class="checkout-steps header-steps">
+                <a href="cart.html" class="step-item completed">
+                    <span class="step-num"><i class="fa-solid fa-check"></i></span>
+                    <span class="step-label">Savatcha</span>
+                </a>
+                <div class="step-line active"></div>
+                <div class="step-item active">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Rasmiylashtirish</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" id="stepThreeIndicator">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Tasdiqlash</span>
+                </div>
+            </div>
+
+            <div class="checkout-header-right">
+                <button class="action-btn theme-toggle-btn" id="themeToggleBtn" title="Tungi / Kunduzgi rejim">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <div class="secure-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>256-bit SSL Xavfsiz</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CHECKOUT WORKSPACE ==================== -->
+    <section class="section checkout-section">
+        <div class="container">
+            <form id="checkoutMainForm" class="checkout-layout">
+                
+                <!-- LEFT COLUMN: CUSTOMER & DELIVERY DETAILS -->
+                <div class="checkout-forms-column">
+                    
+                    <!-- Step 1: Contact Information -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="card-step-badge">1</span>
+                            <div>
+                                <h3>Qabul qiluvchi ma'lumotlari</h3>
+                                <p>Buyurtma holati va kuryer bog'lanishi uchun ma'lumotlarni kiriting</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="chkFirstName">Ismingiz <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="chkFirstName" class="form-control" placeholder="Masalan: Saidahmad" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="chkLastName">Familiyangiz <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-id-card"></i>
+                                    <input type="text" id="chkLastName" class="form-control" placeholder="Masalan: Isroilov" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="chkPhone">Telefon raqamingiz <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="chkPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="chkEmail">Email manzil (Chek yuborish uchun)</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="chkEmail" class="form-control" placeholder="name@example.com">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Delivery Method & Address -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="card-step-badge">2</span>
+                            <div>
+                                <h3>Yetkazib berish usuli va manzili</h3>
+                                <p>O'zingizga qulay yetkazib berish turini tanlang</p>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Options Radio Cards -->
+                        <div class="delivery-methods-grid">
+                            <label class="radio-card active">
+                                <input type="radio" name="deliveryMethod" value="courier" data-cost="30000" checked>
+                                <div class="radio-card-inner">
+                                    <div class="rc-top">
+                                        <i class="fa-solid fa-truck-fast"></i>
+                                        <span class="rc-price" id="courierPriceLabel">30 000 so'm</span>
+                                    </div>
+                                    <h4>Standart Kuryer</h4>
+                                    <p>Toshkent bo'ylab 1 kun, viloyatlarga 1-2 kun ichida eshikgacha</p>
+                                </div>
+                            </label>
+
+                            <label class="radio-card">
+                                <input type="radio" name="deliveryMethod" value="express" data-cost="60000">
+                                <div class="radio-card-inner">
+                                    <div class="rc-top">
+                                        <i class="fa-solid fa-bolt text-warning"></i>
+                                        <span class="rc-price">60 000 so'm</span>
+                                    </div>
+                                    <h4>Ekspress (3 soatda)</h4>
+                                    <p>Faqat Toshkent shahri bo'ylab tezkor kuryer xizmati</p>
+                                </div>
+                            </label>
+
+                            <label class="radio-card">
+                                <input type="radio" name="deliveryMethod" value="pickup" data-cost="0">
+                                <div class="radio-card-inner">
+                                    <div class="rc-top">
+                                        <i class="fa-solid fa-store text-success"></i>
+                                        <span class="rc-price text-success">Bepul</span>
+                                    </div>
+                                    <h4>Do'kondan olib ketish</h4>
+                                    <p>Amir Temur ko'chasi, 108-uy (Aura Flagship Store)</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Address Fields -->
+                        <div id="deliveryAddressFields" class="address-fields-wrap">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="chkRegion">Hudud / Viloyat <span class="req">*</span></label>
+                                    <select id="chkRegion" class="form-control" required>
+                                        <option value="Toshkent shahri" selected>Toshkent shahri</option>
+                                        <option value="Toshkent viloyati">Toshkent viloyati</option>
+                                        <option value="Samarqand viloyati">Samarqand viloyati</option>
+                                        <option value="Buxoro viloyati">Buxoro viloyati</option>
+                                        <option value="Farg'ona viloyati">Farg'ona viloyati</option>
+                                        <option value="Andijon viloyati">Andijon viloyati</option>
+                                        <option value="Namangan viloyati">Namangan viloyati</option>
+                                        <option value="Xorazm viloyati">Xorazm viloyati</option>
+                                        <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                                        <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                                        <option value="Navoiy viloyati">Navoiy viloyati</option>
+                                        <option value="Jizzax viloyati">Jizzax viloyati</option>
+                                        <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+                                        <option value="Qoraqalpog'iston Respublikasi">Qoraqalpog'iston Respublikasi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="chkDistrict">Tuman / Shahar <span class="req">*</span></label>
+                                    <input type="text" id="chkDistrict" class="form-control" placeholder="Masalan: Yunusobod tumani" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="chkStreet">Ko'cha, uy, xonadon raqami va mo'ljal <span class="req">*</span></label>
+                                <input type="text" id="chkStreet" class="form-control" placeholder="Masalan: 14-kvartal, 25-uy, 42-xonadon (Mo'ljal: Mega Planet)" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chkOrderNotes">Kuryer uchun qo'shimcha izoh (ixtiyoriy)</label>
+                            <textarea id="chkOrderNotes" rows="2" class="form-control" placeholder="Masalan: Domofon kodi #42, kelishdan 15 daqiqa oldin qo'ng'iroq qiling..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment Method -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="card-step-badge">3</span>
+                            <div>
+                                <h3>To'lov usulini tanlang</h3>
+                                <p>Barcha onlayn tranzaksiyalar xavfsiz shifrlangan</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-options-list">
+                            <!-- Cash on delivery -->
+                            <label class="payment-radio-item active">
+                                <input type="radio" name="paymentMethod" value="Naqd pul (Qabul qilganda)" checked>
+                                <div class="pay-item-content">
+                                    <div class="pay-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                                    <div class="pay-text">
+                                        <strong>Qo'lga olganda naqd pul yoki terminal orqali</strong>
+                                        <span>Kuryer buyurtmani olib kelganda kiyib ko'rganingizdan so'ng to'laysiz</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Uzcard / Humo Card -->
+                            <label class="payment-radio-item">
+                                <input type="radio" name="paymentMethod" value="Uzcard / Humo karta">
+                                <div class="pay-item-content">
+                                    <div class="pay-icon"><i class="fa-regular fa-credit-card"></i></div>
+                                    <div class="pay-text">
+                                        <strong>Bank kartasi orqali (UZCARD / HUMO / VISA)</strong>
+                                        <span>Komissiyasiz tezkor onlayn to'lov</span>
+                                    </div>
+                                    <div class="pay-logos">
+                                        <span class="pay-badge">UZCARD</span>
+                                        <span class="pay-badge">HUMO</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Card Inputs (Shown dynamically when card selected) -->
+                            <div class="card-details-subform" id="cardDetailsSubform" style="display: none;">
+                                <div class="form-group">
+                                    <label for="chkCardNumber">Karta raqami</label>
+                                    <input type="text" id="chkCardNumber" class="form-control" placeholder="8600 •••• •••• ••••" maxlength="19">
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="chkCardExpiry">Amal qilish muddati</label>
+                                        <input type="text" id="chkCardExpiry" class="form-control" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="chkCardHolder">Karta egasining ismi</label>
+                                        <input type="text" id="chkCardHolder" class="form-control" placeholder="SAIDAHMAD ISROILOV">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payme / Click -->
+                            <label class="payment-radio-item">
+                                <input type="radio" name="paymentMethod" value="Payme / Click">
+                                <div class="pay-item-content">
+                                    <div class="pay-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                    <div class="pay-text">
+                                        <strong>Payme yoki Click ilovasi orqali</strong>
+                                        <span>Telefon raqamingizga to'lov hisobi yuboriladi</span>
+                                    </div>
+                                    <div class="pay-logos">
+                                        <span class="pay-badge">PAYME</span>
+                                        <span class="pay-badge">CLICK</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: ORDER SUMMARY STICKY CARD -->
+                <aside class="checkout-summary-column">
+                    <div class="summary-card sticky-summary">
+                        <div class="summary-header-row">
+                            <h3>Buyurtma tarkibi</h3>
+                            <a href="cart.html" class="edit-cart-link">O'zgartirish</a>
+                        </div>
+
+                        <!-- Mini Cart Items List -->
+                        <div class="checkout-items-list" id="checkoutItemsContainer">
+                            <!-- Populated dynamically by main.js -->
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <!-- Price Breakdown -->
+                        <div class="summary-rows">
+                            <div class="summary-row">
+                                <span>Mahsulotlar (<span id="chkItemsCount">0</span> dona):</span>
+                                <strong id="chkSubtotalAmount">0 so'm</strong>
+                            </div>
+                            <div class="summary-row discount-row" id="chkDiscountRow" style="display: none;">
+                                <span>Promokod chegirmasi:</span>
+                                <strong class="text-success" id="chkDiscountAmount">-0 so'm</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Yetkazib berish:</span>
+                                <strong id="chkShippingAmount">30 000 so'm</strong>
+                            </div>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-total-row">
+                            <span>Jami to'lov:</span>
+                            <div class="total-price-wrap">
+                                <strong id="chkGrandTotalAmount">0 so'm</strong>
+                            </div>
+                        </div>
+
+                        <!-- Terms Checkbox -->
+                        <label class="custom-checkbox terms-checkbox">
+                            <input type="checkbox" id="chkAgreeTerms" checked required>
+                            <span class="check-mark"></span>
+                            <span>Men <a href="#">Ommaviy oferta</a> va qaytarish shartlariga roziman</span>
+                        </label>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block place-order-btn" id="placeOrderSubmitBtn">
+                            <i class="fa-solid fa-circle-check"></i> Buyurtmani tasdiqlash
+                        </button>
+
+                        <div class="checkout-guarantee-mini">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>O'lcham to'g'ri kelmasa, 14 kun ichida bepul almashtirib beramiz</span>
+                        </div>
+                    </div>
+                </aside>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== ORDER SUCCESS RECEIPT MODAL ==================== -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-dialog receipt-dialog">
+            <div class="receipt-card">
+                <div class="receipt-success-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="badge-new">BUYURTMA QABUL QILINDI</span>
+                <h2>Xaridingiz uchun rahmat!</h2>
+                <p class="receipt-subtitle">
+                    Sizning buyurtmangiz muvaffaqiyatli ro'yxatga olindi. Tez orada operatorimiz siz bilan bog'lanadi.
+                </p>
+
+                <div class="receipt-details-box">
+                    <div class="receipt-row">
+                        <span>Buyurtma raqami:</span>
+                        <strong id="receiptOrderId">#AW-84920</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Sana va vaqt:</span>
+                        <strong id="receiptOrderDate">12.12.2026</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Qabul qiluvchi:</span>
+                        <strong id="receiptCustomerName">Mijoz</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Telefon:</span>
+                        <strong id="receiptCustomerPhone">+998 90 123 45 67</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Yetkazib berish:</span>
+                        <strong id="receiptDeliveryMethod">Kuryer</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>To'lov turi:</span>
+                        <strong id="receiptPaymentMethod">Naqd pul</strong>
+                    </div>
+                    <hr class="receipt-dashed">
+                    <div class="receipt-row total-receipt-row">
+                        <span>To'langan / To'lanadigan summa:</span>
+                        <strong id="receiptTotalAmount">0 so'm</strong>
+                    </div>
+                </div>
+
+                <div class="receipt-actions">
+                    <a href="index.html" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-house"></i> Bosh sahifaga qaytish
+                    </a>
+                    <a href="catalog.html" class="btn btn-outline btn-block">
+                        Yana xarid qilish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MINIMAL FOOTER ==================== -->
+    <footer class="checkout-footer">
+        <div class="container checkout-footer-inner">
+            <p>&copy; 2026 <strong>AURA WEAR</strong>. Barcha huquqlar himoyalangan.</p>
+            <div class="checkout-footer-links">
+                <a href="tel:+998901234567"><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</a>
+                <span>•</span>
+                <a href="index.html">Bosh sahifa</a>
+                <span>•</span>
+                <a href="catalog.html">Katalog</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

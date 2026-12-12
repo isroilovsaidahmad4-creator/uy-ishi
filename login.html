@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA WEAR — Shaxsiy kabinetga kirish, ro'yxatdan o'tish va boshqaruv paneliga o'tish.">
+    <title>Kirish va Ro'yxatdan o'tish | AURA WEAR</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-login">
+
+    <!-- ==================== TOP AUTH BAR ==================== -->
+    <header class="auth-topbar">
+        <div class="container auth-topbar-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">AURA</span>
+                    <span class="logo-accent">WEAR</span>
+                </div>
+            </a>
+
+            <div class="auth-topbar-actions">
+                <a href="catalog.html" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-shirt"></i> Katalog
+                </a>
+                <button class="action-btn theme-toggle-btn" id="themeToggleBtn" title="Tungi / Kunduzgi rejim" aria-label="Mavzuni o'zgartirish">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN AUTHENTICATION SECTION ==================== -->
+    <main class="auth-main-section">
+        <div class="container">
+            <div class="auth-split-card">
+
+                <!-- LEFT SHOWCASE PANEL -->
+                <div class="auth-showcase-panel">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" alt="AURA WEAR Fashion Showcase" class="auth-bg-img">
+                    <div class="auth-showcase-overlay"></div>
+
+                    <div class="auth-showcase-content">
+                        <span class="auth-pill"><i class="fa-solid fa-sparkles"></i> AURA WEAR CLUB & PORTAL</span>
+                        <h2>Uslubingizni yangi bosqichga olib chiqing</h2>
+                        <p>
+                            Shaxsiy kabinetingiz orqali buyurtmalar tarixini kuzating, sevimli kiyimlaringizni saqlang va eksklyuziv aksiyalarda qatnashing.
+                        </p>
+
+                        <div class="auth-features-list">
+                            <div class="auth-feature-item">
+                                <div class="af-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                                <div>
+                                    <strong>Buyurtmalarni real vaqtda kuzatish</strong>
+                                    <span>Har bir bosqich haqida tezkor ma'lumot</span>
+                                </div>
+                            </div>
+                            <div class="auth-feature-item">
+                                <div class="af-icon"><i class="fa-solid fa-tags"></i></div>
+                                <div>
+                                    <strong>Shaxsiy promokod va bonuslar</strong>
+                                    <span>Faqat a'zolar uchun maxsus chegirmalar</span>
+                                </div>
+                            </div>
+                            <div class="auth-feature-item">
+                                <div class="af-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <strong>Himoyalangan kirish tizimi</strong>
+                                    <span>Mijozlar va boshqaruvchi (Admin) profili</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="auth-showcase-footer">
+                            <span>© 2026 AURA WEAR</span>
+                            <span>•</span>
+                            <a href="index.html">Bosh sahifaga qaytish</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT FORM PANEL -->
+                <div class="auth-form-panel">
+                    
+                    <!-- Active Session Banner (If user/admin already logged in) -->
+                    <div class="active-session-box" id="activeSessionBox" style="display: none;">
+                        <div class="session-badge">
+                            <i class="fa-solid fa-circle-check"></i> Siz tizimga kirgansiz
+                        </div>
+                        <h3 id="sessionUserDisplay">Foydalanuvchi</h3>
+                        <p id="sessionRoleDisplay">Rol: Mijoz</p>
+                        <div class="session-actions">
+                            <a href="admin.html" class="btn btn-primary" id="sessionAdminBtn" style="display: none;">
+                                <i class="fa-solid fa-gauge-high"></i> Admin Panelga o'tish
+                            </a>
+                            <a href="catalog.html" class="btn btn-outline">
+                                <i class="fa-solid fa-bag-shopping"></i> Xaridga o'tish
+                            </a>
+                            <button type="button" class="btn btn-danger-soft" id="sessionLogoutBtn">
+                                <i class="fa-solid fa-right-from-bracket"></i> Chiqish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode Switcher Tabs -->
+                    <div class="auth-tabs" id="authTabs">
+                        <button type="button" class="auth-tab-btn active" data-auth-tab="login">
+                            <i class="fa-solid fa-right-to-bracket"></i> Kirish
+                        </button>
+                        <button type="button" class="auth-tab-btn" data-auth-tab="register">
+                            <i class="fa-solid fa-user-plus"></i> Ro'yxatdan o'tish
+                        </button>
+                        <button type="button" class="auth-tab-btn" data-auth-tab="forgot">
+                            <i class="fa-solid fa-key"></i> Parolni tiklash
+                        </button>
+                    </div>
+
+                    <!-- ==================== TAB 1: LOGIN FORM ==================== -->
+                    <div class="auth-tab-pane active" id="pane-login">
+                        <div class="auth-form-header">
+                            <h1>Xush kelibsiz!</h1>
+                            <p>Akkauntingizga kirish uchun email va parolingizni kiriting.</p>
+                        </div>
+
+                        <form id="loginForm" class="auth-form" novalidate>
+                            <div class="form-group">
+                                <label for="loginEmail">Email manzil <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="loginEmail" class="form-control" placeholder="example@mail.com" autocomplete="email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-flex">
+                                    <label for="loginPassword">Parol <span class="req">*</span></label>
+                                    <button type="button" class="inline-link-btn" id="switchToForgotBtn">Parolni unutdingizmi?</button>
+                                </div>
+                                <div class="input-with-icon password-input-wrap">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="loginPassword" class="form-control" placeholder="Parolingizni kiriting" autocomplete="current-password" required>
+                                    <button type="button" class="toggle-password-btn" data-target="loginPassword" aria-label="Parolni ko'rsatish">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="auth-options-row">
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="rememberMeCheck" checked>
+                                    <span class="check-mark"></span>
+                                    <span>Meni eslab qol</span>
+                                </label>
+                            </div>
+
+                            <div class="auth-error-alert" id="loginErrorBox" style="display: none;">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span id="loginErrorText">Email yoki parol noto'g'ri kiritildi.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-block auth-submit-btn" id="loginSubmitBtn">
+                                Tizimga kirish <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <!-- Quick Admin Access Helper Card -->
+                        <div class="admin-access-hint">
+                            <div class="admin-hint-header">
+                                <i class="fa-solid fa-crown text-warning"></i>
+                                <strong>Boshqaruvchi (Admin) kirish ma'lumotlari:</strong>
+                            </div>
+                            <div class="admin-hint-body">
+                                <div><span>Email:</span> <code>isroilovsaidahmad4@gmail.com</code></div>
+                                <div><span>Parol:</span> <code>said@2013$</code></div>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm btn-block" id="fillAdminDemoBtn">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Admin maydonlarini avtomatik to'ldirish
+                            </button>
+                        </div>
+
+                        <!-- Social Login Divider -->
+                        <div class="auth-divider">
+                            <span>yoki ijtimoiy hisob orqali</span>
+                        </div>
+
+                        <div class="social-auth-grid">
+                            <button type="button" class="social-auth-btn" id="googleDemoAuthBtn">
+                                <i class="fa-brands fa-google"></i> Google
+                            </button>
+                            <button type="button" class="social-auth-btn" id="telegramDemoAuthBtn">
+                                <i class="fa-brands fa-telegram"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ==================== TAB 2: REGISTER FORM ==================== -->
+                    <div class="auth-tab-pane" id="pane-register">
+                        <div class="auth-form-header">
+                            <h2>Yangi akkaunt yaratish</h2>
+                            <p>AURA WEAR safariga qo'shiling va qulay xaridlardan bahramand bo'ling.</p>
+                        </div>
+
+                        <form id="registerForm" class="auth-form" novalidate>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="regFirstName">Ism <span class="req">*</span></label>
+                                    <input type="text" id="regFirstName" class="form-control" placeholder="Ismingiz" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regLastName">Familiya <span class="req">*</span></label>
+                                    <input type="text" id="regLastName" class="form-control" placeholder="Familiyangiz" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regEmail">Email manzil <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="regEmail" class="form-control" placeholder="example@mail.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPhone">Telefon raqami <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="regPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="regPassword">Parol <span class="req">*</span></label>
+                                    <div class="input-with-icon password-input-wrap">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="regPassword" class="form-control" placeholder="Kamida 6 belgi" required>
+                                        <button type="button" class="toggle-password-btn" data-target="regPassword" aria-label="Parolni ko'rsatish">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regConfirmPassword">Parolni tasdiqlang <span class="req">*</span></label>
+                                    <div class="input-with-icon password-input-wrap">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="regConfirmPassword" class="form-control" placeholder="Parolni takrorlang" required>
+                                        <button type="button" class="toggle-password-btn" data-target="regConfirmPassword" aria-label="Parolni ko'rsatish">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <label class="custom-checkbox terms-checkbox">
+                                <input type="checkbox" id="regAgreeTerms" checked required>
+                                <span class="check-mark"></span>
+                                <span>Men <a href="#">Foydalanish shartlari</a> va Maxfiylik siyosatiga roziman</span>
+                            </label>
+
+                            <div class="auth-error-alert" id="registerErrorBox" style="display: none;">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span id="registerErrorText">Ma'lumotlarni tekshiring.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-block auth-submit-btn">
+                                Akkaunt yaratish <i class="fa-solid fa-user-check"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ==================== TAB 3: FORGOT PASSWORD FORM ==================== -->
+                    <div class="auth-tab-pane" id="pane-forgot">
+                        <div class="auth-form-header">
+                            <h2>Parolni tiklash</h2>
+                            <p>Akkauntingizga biriktirilgan email manzilni kiriting — tiklash havolasini yuboramiz.</p>
+                        </div>
+
+                        <form id="forgotPasswordForm" class="auth-form" novalidate>
+                            <div class="form-group">
+                                <label for="forgotEmail">Email manzil <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="forgotEmail" class="form-control" placeholder="example@mail.com" required>
+                                </div>
+                            </div>
+
+                            <div class="auth-success-alert" id="forgotSuccessBox" style="display: none;">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="forgotSuccessText">Tiklash ko'rsatmasi emailingizga yuborildi!</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-block auth-submit-btn">
+                                Tiklash havolasini yuborish <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+
+                            <div class="text-center mt-3">
+                                <button type="button" class="inline-link-btn" id="backToLoginBtn">
+                                    <i class="fa-solid fa-arrow-left"></i> Kirish sahifasiga qaytish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

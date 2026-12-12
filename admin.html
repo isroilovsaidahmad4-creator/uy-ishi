@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA WEAR Admin Panel — Mahsulotlar, buyurtmalar, aksiyalar va do'kon statistikasini boshqarish tizimi.">
+    <title>Admin Boshqaruv Paneli | AURA WEAR</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin" id="adminBodyGuard" style="display: none;">
+
+    <!-- ==================== ADMIN LAYOUT WRAPPER ==================== -->
+    <div class="admin-shell">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <a href="index.html" class="brand-logo admin-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">AURA</span>
+                        <span class="logo-accent">ADMIN</span>
+                    </div>
+                </a>
+                <button class="close-drawer-btn admin-mobile-close" id="closeAdminSidebarBtn" aria-label="Menyuni yopish">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Admin Profile Card -->
+            <div class="admin-profile-card">
+                <div class="admin-avatar">SI</div>
+                <div class="admin-profile-meta">
+                    <strong id="adminProfileName">Saidahmad Isroilov</strong>
+                    <span id="adminProfileEmail">isroilovsaidahmad4@gmail.com</span>
+                    <span class="admin-role-pill"><i class="fa-solid fa-shield-halved"></i> Super Admin</span>
+                </div>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="admin-nav">
+                <div class="admin-nav-label">ASOSIY BO'LIMLAR</div>
+                <ul class="admin-nav-list">
+                    <li>
+                        <button type="button" class="admin-nav-link active" data-admin-section="dashboard">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Umumiy statistika</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="admin-nav-link" data-admin-section="products">
+                            <i class="fa-solid fa-shirt"></i>
+                            <span>Mahsulotlar</span>
+                            <span class="nav-pill" id="sidebarProductsCount">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="admin-nav-link" data-admin-section="orders">
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>Buyurtmalar</span>
+                            <span class="nav-pill badge-warn" id="sidebarOrdersCount">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="admin-nav-link" data-admin-section="promos">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>Promokodlar va Aksiyalar</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="admin-nav-link" data-admin-section="settings">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Tizim sozlamalari</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="admin-nav-label mt-4">DO'KON HAVOLALARI</div>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="index.html" class="admin-nav-link">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Asosiy sayt (Home)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="catalog.html" class="admin-nav-link">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Katalog sahifasi</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button type="button" class="btn btn-danger-soft btn-block" id="adminLogoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Tizimdan chiqish
+                </button>
+            </div>
+        </aside>
+
+        <div class="backdrop" id="adminBackdrop"></div>
+
+        <!-- RIGHT MAIN CONTENT AREA -->
+        <div class="admin-main-wrapper">
+
+            <!-- Topbar -->
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" class="action-btn admin-menu-btn" id="openAdminSidebarBtn" aria-label="Menyuni ochish">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 class="admin-page-title" id="adminSectionTitle">Umumiy Statistika</h1>
+                        <p class="admin-page-subtitle" id="adminSectionSubtitle">AURA WEAR do'konining joriy ko'rsatkichlari va faolligi</p>
+                    </div>
+                </div>
+
+                <div class="admin-topbar-right">
+                    <button type="button" class="btn btn-primary btn-sm" id="topAddProductBtn">
+                        <i class="fa-solid fa-plus"></i> Yangi mahsulot
+                    </button>
+                    <button class="action-btn theme-toggle-btn" id="themeToggleBtn" title="Tungi / Kunduzgi rejim" aria-label="Mavzuni o'zgartirish">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==================== SECTION 1: DASHBOARD OVERVIEW ==================== -->
+            <section class="admin-section active" id="section-dashboard">
+                
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-purple"><i class="fa-solid fa-sack-dollar"></i></div>
+                        <div class="kpi-info">
+                            <span>Umumiy tushum</span>
+                            <strong id="kpiTotalRevenue">0 so'm</strong>
+                            <small class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% shu oyda</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-blue"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div class="kpi-info">
+                            <span>Jami buyurtmalar</span>
+                            <strong id="kpiTotalOrders">0</strong>
+                            <small class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Faol buyurtmalar</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-emerald"><i class="fa-solid fa-shirt"></i></div>
+                        <div class="kpi-info">
+                            <span>Katalogdagi mahsulotlar</span>
+                            <strong id="kpiTotalProducts">0</strong>
+                            <small class="text-muted">Barcha kategoriyalar</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon kpi-rose"><i class="fa-solid fa-percent"></i></div>
+                        <div class="kpi-info">
+                            <span>Chegirmadagi tovarlar</span>
+                            <strong id="kpiSaleProducts">0</strong>
+                            <small class="trend-up"><i class="fa-solid fa-fire"></i> Aksiya faol</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts & Category Breakdown -->
+                <div class="dashboard-analytics-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3><i class="fa-solid fa-chart-column"></i> Kategoriyalar bo'yicha mahsulotlar ulushi</h3>
+                            <span class="badge-pill">Real vaqtda</span>
+                        </div>
+                        <div class="category-bars-list" id="adminCategoryBars">
+                            <!-- Populated dynamically by main.js -->
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> So'nggi buyurtmalar</h3>
+                            <button type="button" class="inline-link-btn" id="jumpToOrdersBtn">Barchasini ko'rish</button>
+                        </div>
+                        <div class="recent-orders-mini-list" id="adminRecentOrdersList">
+                            <!-- Populated dynamically by main.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SECTION 2: PRODUCTS MANAGEMENT (CRUD) ==================== -->
+            <section class="admin-section" id="section-products">
+                <div class="admin-card">
+                    <div class="admin-card-header flex-wrap">
+                        <div>
+                            <h3><i class="fa-solid fa-shirt"></i> Mahsulotlar bazasi</h3>
+                            <p class="text-muted">Yangi kiyim qo'shing, narx yoki o'lchamlarni tahrirlang yoki mahsulotni o'chiring</p>
+                        </div>
+                        <div class="admin-toolbar-actions">
+                            <div class="admin-search-input">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="adminProductSearch" placeholder="Mahsulot nomi bo'yicha izlash...">
+                            </div>
+                            <select id="adminCategoryFilter" class="form-select admin-select-sm">
+                                <option value="all">Barcha kategoriyalar</option>
+                                <option value="erkaklar">Erkaklar</option>
+                                <option value="ayollar">Ayollar</option>
+                                <option value="poyabzal">Poyabzal</option>
+                                <option value="aksessuarlar">Aksessuarlar</option>
+                            </select>
+                            <button type="button" class="btn btn-primary" id="openAddProductModalBtn">
+                                <i class="fa-solid fa-plus"></i> Mahsulot qo'shish
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table" id="adminProductsTable">
+                            <thead>
+                                <tr>
+                                    <th>Rasm</th>
+                                    <th>Nomi va Brend</th>
+                                    <th>Kategoriya</th>
+                                    <th>Narxi</th>
+                                    <th>Holati / Teg</th>
+                                    <th>Reyting</th>
+                                    <th class="text-right">Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsTbody">
+                                <!-- Populated dynamically by main.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SECTION 3: ORDERS MANAGEMENT ==================== -->
+            <section class="admin-section" id="section-orders">
+                <div class="admin-card">
+                    <div class="admin-card-header flex-wrap">
+                        <div>
+                            <h3><i class="fa-solid fa-box-open"></i> Mijozlar buyurtmalari</h3>
+                            <p class="text-muted">Sayt orqali rasmiylashtirilgan buyurtmalar va ularning holatini boshqarish</p>
+                        </div>
+                        <div class="admin-toolbar-actions">
+                            <select id="adminOrderStatusFilter" class="form-select admin-select-sm">
+                                <option value="all">Barcha holatlar</option>
+                                <option value="Yangi">Yangi</option>
+                                <option value="Tayyorlanmoqda">Tayyorlanmoqda</option>
+                                <option value="Yetkazilmoqda">Yetkazilmoqda</option>
+                                <option value="Yetkazildi">Yetkazildi</option>
+                                <option value="Bekor qilindi">Bekor qilindi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table" id="adminOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mijoz va Telefon</th>
+                                    <th>Manzil va Yetkazish</th>
+                                    <th>Mahsulotlar</th>
+                                    <th>Jami summa</th>
+                                    <th>Holat</th>
+                                    <th class="text-right">Boshqaruv</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersTbody">
+                                <!-- Populated dynamically by main.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SECTION 4: PROMOCODES & CAMPAIGNS ==================== -->
+            <section class="admin-section" id="section-promos">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-tags"></i> Faol promokodlar va chegirmalar</h3>
+                            <p class="text-muted">Xaridorlar savatcha va rasmiylashtirishda foydalanadigan promokodlar</p>
+                        </div>
+                    </div>
+
+                    <div class="promos-grid">
+                        <div class="promo-admin-card">
+                            <div class="promo-code-tag">AURA2026</div>
+                            <h4>Yangi mavsum VIP chegirmasi</h4>
+                            <p>Savatchadagi barcha mahsulotlarga <strong>20%</strong> chegirma beradi.</p>
+                            <span class="status-badge status-active">Faol</span>
+                        </div>
+                        <div class="promo-admin-card">
+                            <div class="promo-code-tag">VIP10</div>
+                            <h4>Doimiy mijozlar kodi</h4>
+                            <p>Buyurtma umumiy summasiga <strong>10%</strong> chegirma taqdim etadi.</p>
+                            <span class="status-badge status-active">Faol</span>
+                        </div>
+                        <div class="promo-admin-card">
+                            <div class="promo-code-tag">AURA100K</div>
+                            <h4>100 000 so'mlik bonus vaucher</h4>
+                            <p>500 000 so'mdan yuqori xaridlarga <strong>100 000 so'm</strong> chegirma.</p>
+                            <span class="status-badge status-active">Faol</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SECTION 5: SYSTEM SETTINGS ==================== -->
+            <section class="admin-section" id="section-settings">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-gear"></i> Ma'lumotlar bazasi va tizim sozlamalari</h3>
+                            <p class="text-muted">LocalStorage ma'lumotlarini eksport qilish yoki boshlang'ich holatga qaytarish</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions-box">
+                        <div class="settings-row">
+                            <div>
+                                <h4>Standart mahsulotlar bazasini tiklash</h4>
+                                <p>Agar mahsulotlarni o'zgartirgan bo'lsangiz, barcha original kiyimlar va rasmlarni qayta yuklaydi.</p>
+                            </div>
+                            <button type="button" class="btn btn-outline" id="resetDefaultProductsBtn">
+                                <i class="fa-solid fa-rotate-left"></i> Bazani tiklash
+                            </button>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="settings-row">
+                            <div>
+                                <h4>Barcha buyurtmalar tarixini tozalash</h4>
+                                <p>Test buyurtmalarini o'chirib, buyurtmalar ro'yxatini nolga tushiradi.</p>
+                            </div>
+                            <button type="button" class="btn btn-danger-soft" id="clearOrdersHistoryBtn">
+                                <i class="fa-regular fa-trash-can"></i> Buyurtmalarni tozalash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+    <div class="modal" id="productCrudModal">
+        <div class="modal-dialog modal-lg">
+            <button class="modal-close" id="closeProductCrudModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <h3 id="productCrudModalTitle"><i class="fa-solid fa-plus-circle"></i> Yangi mahsulot qo'shish</h3>
+                <form id="productCrudForm" class="crud-form">
+                    <input type="hidden" id="crudProductId">
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="crudTitle">Mahsulot nomi <span class="req">*</span></label>
+                            <input type="text" id="crudTitle" class="form-control" placeholder="Masalan: Italiya Charm Kurtkasi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crudBrand">Brend nomi <span class="req">*</span></label>
+                            <input type="text" id="crudBrand" class="form-control" placeholder="Masalan: MILANO STUDIO" value="AURA ATELIER" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="crudCategory">Kategoriya <span class="req">*</span></label>
+                            <select id="crudCategory" class="form-control" required>
+                                <option value="erkaklar">Erkaklar (erkaklar)</option>
+                                <option value="ayollar">Ayollar (ayollar)</option>
+                                <option value="poyabzal">Poyabzal (poyabzal)</option>
+                                <option value="aksessuarlar">Aksessuarlar (aksessuarlar)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="crudPrice">Joriy narx (so'm) <span class="req">*</span></label>
+                            <input type="number" id="crudPrice" class="form-control" placeholder="450000" min="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crudOldPrice">Eski narx (ixtiyoriy)</label>
+                            <input type="number" id="crudOldPrice" class="form-control" placeholder="600000" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crudImage">Rasm URL manzili (Haqiqiy rasm havolasi) <span class="req">*</span></label>
+                        <input type="url" id="crudImage" class="form-control" placeholder="https://images.unsplash.com/..." required>
+                        <div class="preset-images-strip">
+                            <span>Tezkor haqiqiy rasmlar:</span>
+                            <button type="button" class="mini-img-chip" data-img="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80">Charm Kurtka</button>
+                            <button type="button" class="mini-img-chip" data-img="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80">Xudi</button>
+                            <button type="button" class="mini-img-chip" data-img="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80">Palto / Obraz</button>
+                            <button type="button" class="mini-img-chip" data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80">Krossovka</button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="crudSizes">O'lchamlar (vergul bilan)</label>
+                            <input type="text" id="crudSizes" class="form-control" value="S, M, L, XL" placeholder="S, M, L, XL">
+                        </div>
+                        <div class="form-group">
+                            <label for="crudColors">Ranglar (vergul bilan)</label>
+                            <input type="text" id="crudColors" class="form-control" value="Qora, Kulrang" placeholder="Qora, Oq, Ko'k">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="crudBadge">Maxsus yorliq (Badge)</label>
+                            <select id="crudBadge" class="form-control">
+                                <option value="">Yo'q</option>
+                                <option value="NEW">YANGI (NEW)</option>
+                                <option value="SALE">CHEGIRMA (SALE)</option>
+                                <option value="HIT">XIT (HIT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="crudMaterial">Mato tarkibi</label>
+                            <input type="text" id="crudMaterial" class="form-control" value="100% Yuqori sifatli mato" placeholder="Masalan: 80% Paxta, 20% Poliester">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crudDesc">Mahsulot tavsifi <span class="req">*</span></label>
+                        <textarea id="crudDesc" rows="3" class="form-control" placeholder="Mahsulot haqida batafsil ma'lumot..." required></textarea>
+                    </div>
+
+                    <div class="modal-form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelProductCrudBtn">Bekor qilish</button>
+                        <button type="submit" class="btn btn-primary" id="saveProductCrudBtn">
+                            <i class="fa-solid fa-check"></i> Saqlash
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
